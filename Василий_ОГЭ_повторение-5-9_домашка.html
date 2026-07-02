@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка. Блок 1 базовой грамматики. Василий</title>
+<style>
+:root{
+  --paper:#fff8e7;--paper-2:#fff2cf;--ink:#15120c;--ink-soft:#3a342a;
+  --red:#e23b2e;--blue:#1f6fb2;--yellow:#ffd54a;--line:#15120c;
+  --ok:#1f8f4e;--ok-bg:#e4f6ea;--no:#e23b2e;--no-bg:#fde6e4;
+  --display:"Bangers","Arial Black","Impact",sans-serif;
+  --head:"Georgia","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,"Helvetica Neue",Arial,sans-serif;
+  --maxw:820px;--ease:cubic-bezier(.22,1,.36,1);
+  --shadow:6px 6px 0 var(--ink);--shadow-sm:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(var(--yellow) 1.4px,transparent 1.5px),radial-gradient(rgba(31,111,178,.16) 1.2px,transparent 1.3px);
+  background-size:18px 18px,22px 22px;background-position:0 0,9px 11px;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;}
+
+.nav{position:sticky;top:0;z-index:30;background:var(--yellow);border-bottom:3px solid var(--ink);}
+.nav-in{max-width:1000px;margin:0 auto;padding:9px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.brand{font-family:var(--display);font-size:22px;color:var(--red);text-decoration:none;-webkit-text-stroke:.6px var(--ink);letter-spacing:.02em;margin-right:auto;}
+.brand span{color:var(--blue);}
+.tag-mode{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border:2px solid var(--ink);border-radius:99px;padding:3px 11px;box-shadow:var(--shadow-sm);}
+
+header.top{max-width:var(--maxw);margin:0 auto;padding:36px 22px 6px;}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--blue);font-weight:800;padding:5px 11px;border:2px solid var(--ink);border-radius:6px;box-shadow:var(--shadow-sm);}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,50px);line-height:1;margin:14px 0 10px;letter-spacing:.01em;color:var(--ink);-webkit-text-stroke:.8px var(--ink);text-shadow:3px 3px 0 var(--yellow);}
+.sub{color:var(--ink-soft);font-size:17.5px;max-width:60ch;margin:0;}
+
+main{max-width:var(--maxw);margin:0 auto;padding:8px 22px 60px;}
+h2{font-family:var(--display);font-size:clamp(22px,4vw,32px);line-height:1.05;margin:12px 0 8px;color:var(--ink);-webkit-text-stroke:.4px var(--ink);}
+h3{font-family:var(--head);font-weight:800;font-size:19px;margin:16px 0 6px;color:var(--ink);}
+p{margin:10px 0;}
+.lead{font-size:18px;}
+
+.statbar{position:sticky;top:50px;z-index:20;background:var(--paper-2);border-bottom:3px solid var(--ink);}
+.statbar-inner{max-width:var(--maxw);margin:0 auto;padding:9px 22px;display:flex;align-items:center;gap:16px;}
+.track{flex:1 1 auto;height:12px;background:#fff;border:2px solid var(--ink);border-radius:99px;overflow:hidden;}
+.fill{height:100%;background:var(--blue);transform-origin:left center;transform:scaleX(0);transition:transform .4s var(--ease);}
+.stat{font-size:13.5px;color:var(--ink-soft);white-space:nowrap;font-weight:700;}
+.stat b{color:var(--blue);font-weight:800;font-variant-numeric:tabular-nums;}
+
+.card{background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:var(--shadow);padding:20px 22px 18px;margin-top:16px;}
+.card.tint{background:var(--paper-2);}
+
+.qcard{border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:var(--shadow);padding:18px 20px 18px;margin-top:16px;}
+.q-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.q-no{font-family:var(--display);font-size:18px;letter-spacing:.03em;color:var(--ink);}
+.sec-tag{font-size:12px;color:#fff;font-weight:800;letter-spacing:.02em;background:var(--blue);border:2px solid var(--ink);border-radius:99px;padding:2px 10px;}
+.prompt{font-family:var(--head);font-size:20px;line-height:1.4;margin:2px 0 14px;color:var(--ink);font-weight:800;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{font:inherit;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:12px 14px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .1s var(--ease),background-color .14s;}
+.opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.opt.sel{background:var(--yellow);}
+.opt .optline{display:flex;align-items:flex-start;gap:11px;}
+.opt .optmark{font-family:var(--display);font-size:17px;color:var(--red);min-width:20px;}
+
+.nav-row{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap;}
+.btn{font:inherit;font-weight:800;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:11px 22px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .1s var(--ease);}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.btn:disabled{opacity:.4;cursor:default;}
+.btn.ghost{background:#fff;color:var(--ink);}
+.btn.spacer{margin-left:auto;}
+
+.result{border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:var(--shadow);padding:24px 22px;margin-top:16px;}
+.scoreline{font-family:var(--display);font-size:46px;color:var(--red);line-height:1;-webkit-text-stroke:.6px var(--ink);}
+.scoresub{font-size:14px;color:var(--ink-soft);font-weight:700;margin-top:4px;}
+.verdict{font-family:var(--head);font-weight:800;font-size:19px;margin:14px 0 6px;}
+
+table.gt{width:100%;border-collapse:collapse;margin-top:12px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;}
+table.gt th,table.gt td{border:2px solid var(--ink);padding:9px 12px;text-align:left;vertical-align:top;font-size:15px;line-height:1.42;}
+table.gt thead th{font-family:var(--display);letter-spacing:.03em;font-weight:400;font-size:16px;color:#fff;background:var(--blue);}
+table.gt tbody td:first-child{font-family:var(--head);font-weight:800;background:var(--paper-2);}
+table.gt tbody tr:nth-child(even) td{background:#fbf6e6;}
+table.gt tbody tr:nth-child(even) td:first-child{background:var(--paper-2);}
+.gap-ok{color:var(--ok);font-weight:800;}
+.gap-no{color:var(--no);font-weight:800;}
+.barmini{display:inline-block;height:10px;background:var(--blue);border:1.5px solid var(--ink);border-radius:99px;vertical-align:middle;min-width:6px;}
+
+.review{margin-top:20px;}
+.rev-item{border:2px solid var(--ink);border-radius:9px;background:#fff;box-shadow:var(--shadow-sm);padding:13px 15px;margin-top:12px;}
+.rev-item.wrong{background:var(--no-bg);border-color:var(--no);}
+.rev-item.right{background:var(--ok-bg);border-color:var(--ok);}
+.rev-q{font-family:var(--head);font-weight:800;font-size:16px;}
+.rev-line{font-size:14.5px;margin-top:6px;}
+.rev-line b{color:var(--ink);}
+.rev-badge{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;border:1.5px solid var(--ink);border-radius:99px;padding:1px 9px;margin-bottom:4px;}
+.rev-badge.w{background:var(--no);color:#fff;}
+.rev-badge.r{background:var(--ok);color:#fff;}
+
+.print-only{display:none;}
+@media print{
+  .nav,.statbar,.print-hide{display:none !important;}
+  body{background:#fff;background-image:none;font-size:13px;}
+  .card,.qcard,.result,.rev-item{box-shadow:none;break-inside:avoid;}
+  #app{display:none;}
+  .print-only{display:block;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="#">РУС<span>ЛАБ</span></a>
+  <span class="tag-mode">Домашка. Тест-режим</span>
+</div></nav>
+
+<header class="top">
+  <span class="eyebrow">ОГЭ. Русский язык. Блок 1</span>
+  <h1>Домашка. Повторение грамматики</h1>
+  <p class="sub">Василий, это тест-режим: подсказок по ходу нет, счёт откроется в конце. Выбери ответ и жми Дальше. Можно вернуться Назад и переменить выбор. В конце карта пробелов, разбор всех заданий и кнопка пройти заново.</p>
+</header>
+
+<div class="statbar print-hide"><div class="statbar-inner">
+  <span class="stat">Задание <b id="stat-pos">1</b> / <span id="stat-total">18</span></span>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <span class="stat">Отвечено <b id="stat-done">0</b></span>
+</div></div>
+
+<main>
+  <div id="app" class="print-hide"></div>
+  <div class="print-only" id="print-key"><h2>Ключ к домашке</h2><div id="answer-key"></div></div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var marks="АБВГД";
+  var Q=[
+    {sec:"Части речи",q:"Определи часть речи слова ТРОЕ в предложении \"Трое вошли в класс\".",
+     opts:["Существительное","Числительное","Местоимение","Наречие"],answer:1,
+     rule:"Числительное: обозначает количество, отвечает на вопрос сколько?"},
+    {sec:"Части речи",q:"Слово ОТКРЫТАЯ (открытая книга) это:",
+     opts:["Прилагательное","Причастие","Деепричастие","Глагол"],answer:1,
+     rule:"Причастие: признак предмета по действию, вопрос какой?, согласуется с существительным."},
+    {sec:"Части речи",q:"К служебным частям речи относится:",
+     opts:["Наречие","Междометие","Союз","Числительное"],answer:2,
+     rule:"Служебные части речи: предлог, союз, частица. Союз соединяет слова и части предложения."},
+    {sec:"Части речи",q:"Определи часть речи слова УЛЫБАЯСЬ в предложении \"Он шёл, улыбаясь\".",
+     opts:["Причастие","Наречие","Деепричастие","Глагол"],answer:2,
+     rule:"Деепричастие: добавочное действие, вопрос что делая?, не изменяется."},
+    {sec:"Состав слова",q:"Каким способом образовано слово БЕЗГРАНИЧНЫЙ (от слова граница)?",
+     opts:["Приставочным","Суффиксальным","Приставочно-суффиксальным","Бессуффиксным"],answer:2,
+     rule:"Одновременно приставка без- и суффикс -н-. Это приставочно-суффиксальный способ."},
+    {sec:"Состав слова",q:"Каким способом образовано слово СИНЬ (от прилагательного синий)?",
+     opts:["Суффиксальным","Бессуффиксным","Приставочным","Сложением"],answer:1,
+     rule:"От прилагательного отброшены суффикс и окончание, новых морфем нет. Это бессуффиксный способ."},
+    {sec:"Состав слова",q:"В каком слове нулевое окончание?",
+     opts:["окно","молча","конь","весело"],answer:2,
+     rule:"У слова конь окончание нулевое (конь-Ø, кон-я). Наречия молча, весело окончаний не имеют."},
+    {sec:"Состав слова",q:"В каком ряду все слова однокоренные (имеют один корень)?",
+     opts:["вода, водитель, водяной","гора, горный, пригорок","нос, носить, поднос","лес, лесть, лесной"],answer:1,
+     rule:"Однокоренные слова гора, горный, пригорок имеют общий корень -гор- со значением возвышенности."},
+    {sec:"Орфограммы",q:"Какая гласная в корне слова ПОЛ_ЖИТЬ?",
+     opts:["а","о"],answer:1,
+     rule:"Корень лаг/лож: перед ж пишем о. Положить."},
+    {sec:"Орфограммы",q:"Какая гласная в корне слова З_РЯ?",
+     opts:["а","о"],answer:0,
+     rule:"Корень зар/зор: без ударения пишем а. Заря."},
+    {sec:"Орфограммы",q:"Какая гласная в корне слова ЗАП_РАТЬ (дверь)?",
+     opts:["е","и"],answer:1,
+     rule:"Корень пер/пир: есть суффикс -а-, значит пишем и. Запирать."},
+    {sec:"Орфограммы",q:"В каком слове в корне пишется буква О?",
+     opts:["к_саться","предл_гать","прик_снуться","р_стение"],answer:2,
+     rule:"Корень кас/кос: нет суффикса -а-, значит о. Прикоснуться. В остальных пишется а."},
+    {sec:"Орфограммы",q:"Выбери верное написание приставки: и_печь.",
+     opts:["из","ис"],answer:1,
+     rule:"Приставка на з/с: перед глухим п пишем с. Испечь."},
+    {sec:"Орфограммы",q:"Выбери верное написание приставки: во_главить.",
+     opts:["воз","вос"],answer:0,
+     rule:"Приставка на з/с: перед звонким г пишем з. Возглавить."},
+    {sec:"Орфограммы",q:"В каком слове пишется приставка ПРИ-?",
+     opts:["пр_красный","пр_града","пр_морский","пр_рвать"],answer:2,
+     rule:"Приморский: значение близости, при чём-то. Пишем при-. В остальных пре-."},
+    {sec:"Словосочетание",q:"Тип связи в словосочетании ГОРДИТЬСЯ ПОБЕДОЙ:",
+     opts:["Согласование","Управление","Примыкание"],answer:1,
+     rule:"Главное слово требует творительного падежа существительного. Это управление."},
+    {sec:"Словосочетание",q:"Замени \"мамина сумка\" (согласование) на синонимичное со связью управление:",
+     opts:["сумка мамы","мамину сумку","мама с сумкой","сумочка мамы"],answer:0,
+     rule:"Признак мамина переводим в существительное в родительном падеже: сумка мамы. Это управление."},
+    {sec:"Грамм. основа",q:"Найди грамматическую основу: \"Дети хотели играть во дворе\".",
+     opts:["дети хотели","дети хотели играть","хотели играть","дети играть"],answer:1,
+     rule:"Подлежащее дети, сказуемое составное глагольное хотели играть (вспомогательный глагол плюс инфинитив)."}
+  ];
+
+  var N=Q.length;
+  var pos=0;
+  var choice=new Array(N).fill(-1);
+
+  var app=document.getElementById("app");
+  document.getElementById("stat-total").textContent=String(N);
+
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function countDone(){var c=0;for(var i=0;i<N;i++)if(choice[i]>=0)c++;return c;}
+
+  function updateBar(){
+    document.getElementById("stat-pos").textContent=String(pos+1);
+    document.getElementById("stat-done").textContent=String(countDone());
+    document.getElementById("fill").style.transform="scaleX("+(countDone()/N)+")";
+  }
+
+  function render(){
+    app.textContent="";
+    var q=Q[pos];
+    var card=el("div","qcard");
+    var meta=el("div","q-meta");
+    meta.appendChild(el("span","q-no","Задание "+(pos+1)));
+    meta.appendChild(el("span","sec-tag",q.sec));
+    card.appendChild(meta);
+    card.appendChild(el("div","prompt",q.q));
+
+    var opts=el("div","opts");
+    var buttons=[];
+    q.opts.forEach(function(text,i){
+      var b=el("button","opt"+(choice[pos]===i?" sel":""));b.type="button";
+      var line=el("div","optline");
+      line.appendChild(el("span","optmark",marks[i]));
+      line.appendChild(el("span",null,text));
+      b.appendChild(line);
+      (function(ci){b.addEventListener("click",function(){
+        choice[pos]=ci;
+        buttons.forEach(function(bb,j){if(j===ci)bb.classList.add("sel");else bb.classList.remove("sel");});
+        document.getElementById("next").disabled=false;
+        updateBar();
+      });})(i);
+      buttons.push(b);opts.appendChild(b);
+    });
+    card.appendChild(opts);
+
+    var row=el("div","nav-row");
+    var back=el("button","btn ghost","Назад");back.type="button";
+    back.disabled=(pos===0);
+    back.addEventListener("click",function(){if(pos>0){pos--;render();}});
+    row.appendChild(back);
+
+    var next=el("button","btn spacer",(pos===N-1)?"Завершить":"Дальше");next.type="button";
+    next.id="next";
+    next.disabled=(choice[pos]<0);
+    next.addEventListener("click",function(){
+      if(pos<N-1){pos++;render();}else{renderResult();}
+    });
+    row.appendChild(next);
+    card.appendChild(row);
+
+    app.appendChild(card);
+    updateBar();
+  }
+
+  function renderResult(){
+    app.textContent="";
+    document.getElementById("fill").style.transform="scaleX(1)";
+    document.getElementById("stat-pos").textContent="итог";
+
+    var ok=0;
+    var bySec={};
+    Q.forEach(function(q,i){
+      var correct=(choice[i]===q.answer);
+      if(correct)ok++;
+      if(!bySec[q.sec])bySec[q.sec]={ok:0,total:0};
+      bySec[q.sec].total++;
+      if(correct)bySec[q.sec].ok++;
+    });
+
+    var box=el("div","result");
+    box.appendChild(el("div","scoreline",ok+" / "+N));
+    box.appendChild(el("div","scoresub","верных ответов"));
+    var ratio=ok/N,v;
+    if(ratio>=0.9)v="Отлично. База блока 1 держится, к заданиям 2, 4 и 5 готов.";
+    else if(ratio>=0.7)v="Хорошо. Основное усвоено, добей слабые темы из карты ниже.";
+    else if(ratio>=0.5)v="Нормально. Перечитай теорию по красным темам и пройди заново.";
+    else v="Стоит вернуться к уроку блока 1 и пройти домашку ещё раз.";
+    box.appendChild(el("div","verdict",v));
+    var again=el("button","btn","Пройти заново");again.type="button";
+    again.addEventListener("click",function(){
+      pos=0;choice=new Array(N).fill(-1);
+      document.getElementById("stat-pos").textContent="1";
+      render();
+    });
+    box.appendChild(again);
+    app.appendChild(box);
+
+    // gap map
+    var gap=el("div","card");
+    gap.appendChild(el("h2",null,"Карта пробелов"));
+    gap.appendChild(el("p","lead","По темам блока 1. Красное сначала перечитать."));
+    var tbl=el("table","gt");
+    var thead=el("thead");
+    var htr=el("tr");
+    ["Тема","Верно","Итог"].forEach(function(h){htr.appendChild(el("th",null,h));});
+    thead.appendChild(htr);tbl.appendChild(thead);
+    var tb=el("tbody");
+    Object.keys(bySec).forEach(function(sec){
+      var s=bySec[sec];
+      var tr=el("tr");
+      tr.appendChild(el("td",null,sec));
+      var td2=el("td");
+      var full=(s.ok===s.total);
+      var span=el("span",full?"gap-ok":"gap-no",s.ok+" из "+s.total);
+      td2.appendChild(span);
+      tr.appendChild(td2);
+      var td3=el("td");
+      var bar=el("span","barmini");
+      bar.style.width=(28*(s.ok/s.total)+6)+"px";
+      if(!full)bar.style.background="var(--red)";
+      td3.appendChild(bar);
+      tr.appendChild(td3);
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    gap.appendChild(tbl);
+    app.appendChild(gap);
+
+    // review
+    var rev=el("div","review");
+    rev.appendChild(el("h2",null,"Разбор заданий"));
+    Q.forEach(function(q,i){
+      var correct=(choice[i]===q.answer);
+      var item=el("div","rev-item "+(correct?"right":"wrong"));
+      item.appendChild(el("span","rev-badge "+(correct?"r":"w"),correct?"Верно":"Ошибка"));
+      item.appendChild(el("div","rev-q",(i+1)+". "+q.q));
+      var yl=el("div","rev-line");
+      yl.appendChild(el("b",null,"Твой ответ: "));
+      yl.appendChild(document.createTextNode(choice[i]>=0?(marks[choice[i]]+" "+q.opts[choice[i]]):"нет ответа"));
+      item.appendChild(yl);
+      var cl=el("div","rev-line");
+      cl.appendChild(el("b",null,"Верный ответ: "));
+      cl.appendChild(document.createTextNode(marks[q.answer]+" "+q.opts[q.answer]));
+      item.appendChild(cl);
+      var rl=el("div","rev-line");
+      rl.appendChild(el("b",null,"Правило: "));
+      rl.appendChild(document.createTextNode(q.rule));
+      item.appendChild(rl);
+      rev.appendChild(item);
+    });
+    app.appendChild(rev);
+    window.scrollTo(0,0);
+  }
+
+  // print answer key
+  var keyBox=document.getElementById("answer-key");
+  Q.forEach(function(q,i){
+    var row=el("div","rev-item");
+    row.appendChild(el("div","rev-q",(i+1)+". "+q.q));
+    var bd=el("div","rev-line");
+    bd.appendChild(el("b",null,"Ответ: "+marks[q.answer]+" "+q.opts[q.answer]+". "));
+    bd.appendChild(document.createTextNode(q.rule));
+    row.appendChild(bd);
+    keyBox.appendChild(row);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
